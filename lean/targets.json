@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-044543-3AED-MeerWeeksTwoSidedKurtosisLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Meer and Weeks computed the minimum and maximum kurtosis among two-point laws in a bounded interval at fixed mean and variance. They suggested that the same values bound all laws with those parameters. Put $D_4=\\mathbb E[(X-m)^4]/v^2$, $\\sigma=\\sqrt v$ and $\\delta=\\sigma/m$. Define $d_L=|1-L/m|$, $d_U=|1-U/m|$, $d_1=\\min(d_L,d_U)$, $d_2=\\max(d_L,d_U)$, $\\delta'=\\sqrt{d_1d_2}$ and $F(\\delta,d)=(\\delta/d-d/\\delta)^2+1$.\n\nDo the two-point extrema give the following sharp bounds for every law satisfying the assumptions?\n$$\n\\begin{aligned}\n\\delta<d_1 &\\ \\Longrightarrow\\ 1\\le D_4\\le F(\\delta,d_2),\\\\\nd_1\\le\\delta<\\delta' &\\ \\Longrightarrow\\ F(\\delta,d_1)\\le D_4\\le F(\\delta,d_2).\n\\end{aligned}\n$$\n\nThe lower values are attained by two-point laws supported in the closed bounding interval. The proposed upper value is likewise attained in the two-point family. Its validity as an upper bound for arbitrary laws is the conjectural step in Eq. (39).",
+          "title": "Meer–Weeks two-sided kurtosis limits for bounded distributions with positive mean",
+          "value": "At fixed support bounds, mean and variance, the question tests whether the two-point maximum is the sharp upper bound for the fourth standardized moment of arbitrary laws."
+        },
+        "zh": {
+          "statement": "Meer 与 Weeks 给出了固定均值、方差及区间界时两点分布的峰度极值，并提出这些极值可能也适用于同样条件下的一般分布。记 $D_4=\\mathbb E[(X-m)^4]/v^2$、$\\sigma=\\sqrt v$、$\\delta=\\sigma/m$。令 $d_L=|1-L/m|$、$d_U=|1-U/m|$、$d_1=\\min(d_L,d_U)$、$d_2=\\max(d_L,d_U)$、$\\delta'=\\sqrt{d_1d_2}$、$F(\\delta,d)=(\\delta/d-d/\\delta)^2+1$。\n\n对所有满足假设的分布，两点分布的极值是否给出如下最优界？\n$$\n\\begin{aligned}\n\\delta<d_1 &\\ \\Longrightarrow\\ 1\\le D_4\\le F(\\delta,d_2),\\\\\nd_1\\le\\delta<\\delta' &\\ \\Longrightarrow\\ F(\\delta,d_1)\\le D_4\\le F(\\delta,d_2).\n\\end{aligned}\n$$\n\n支持集包含于该闭区间的两点分布可以达到各分支的下界，也可以达到所提议的上界值。式 (39) 有待判定的是，该上界值能否约束满足同样条件的任意分布。",
+          "title": "Meer–Weeks 正均值双侧有界分布的峰度界",
+          "value": "在固定区间界、均值和方差的条件下，这一命题判定两点分布达到的峰度最大值能否作为任意分布四阶标准化矩的最优上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David J. Meer",
+          "Eric R. Weeks"
+        ],
+        "locator": "PLOS ONE §3.2 “Kurtosis D4”, Eqs. (35)–(39) and the following Fig. 2a paragraph. Eq. (31) is the one-sided lower bound for nonnegative support.",
+        "path": "README.md",
+        "prior_credit": "David J. Meer and Eric R. Weeks derive the one-sided lower bounds using Pearson’s inequality, give the two-point candidates in Eq. (39), and discuss numerical evidence for the extension to arbitrary laws. The lower side of Eq. (39) follows from the one-sided results at the nearer endpoint. TrureTuring’s fixed disproof uses masses 1/4, 1/2, 1/4 at 1, 2, 3. This law has kurtosis 2 and exceeds the proposed upper value 3/2 in the first branch.",
+        "revision": "f4a166d9561460838e77aabb7cce65595096fc6b",
+        "sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc"
+      },
+      "state": "preparing",
+      "target_digest": "6ca1ca39e98dee090ee068956b6e2489ad02283f0121301ae5f60d451878b06a"
+    }
+  }
 }
