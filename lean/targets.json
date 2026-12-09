@@ -24,6 +24,30 @@
           "value": "在固定区间界、均值和方差的条件下，这一命题判定两点分布达到的峰度最大值能否作为任意分布四阶标准化矩的最优上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The variance satisfies v ≤ (m−L)(U−m). Equality forces a two-point endpoint law, and larger variance is infeasible. The manuscript describes this boundary while Eq. (39) applies below it. The second branch includes δ = d₁ whenever d₁ < δ′.",
+        "correspondence": {
+          "conclusion": "Both strict-interior branches of Eq. (39) express inclusive lower and upper bounds on the same D₄. The first uses 1 as lower bound and the second uses the value at the nearer endpoint.",
+          "correspondence": "The frozen proposition expands to the two lines of Eq. (39) under the authors’ normalized moment definitions in the stated positive-mean scope. Two-point attainment follows from explicit laws inside the interval at fixed mean and variance.",
+          "definitions": "Eq. (2) gives the fourth standardized central moment. Eqs. (8), (32) and (35)–(38) give the coefficient of variation, the absolute normalized distances, their ordering, the endpoint function and the cutoff.",
+          "hypotheses": "Fix an almost-sure closed support interval with real bounds and a Borel probability law with positive mean and variance. The target ranges over these data and reuses them in both implications.",
+          "reviewer": "site-review-jzxwCCWXhXgGIR2CfYTUGyd5sQ9n32QxK9tJYh9fpPA",
+          "scope": "The research claim is the proposed extension of both Eq. (39) branches to arbitrary bounded laws. The source gives Eq. (31) as a separate one-sided lower bound. The fifth-moment bounds and general higher-order classification are separate questions.",
+          "source_statement": "David J. Meer and Eric R. Weeks, PLOS ONE 19(2), e0297862, §3.2, Eqs. (35)–(39) and the Fig. 2a paragraph. The same proposed extension appears in arXiv:2308.05006v2, PDF p. 8."
+        },
+        "dependencies": "Mathlib.Probability.Moments.Basic defines centralMoment as the integral of the stated power about the law’s mean. Bounded support gives integrability of the identity and its central powers. The frozen proposition is definitionally equal to the claim at the pinned TrureTuring revision. Its refutation elaborates against the exact frozen target.",
+        "domains": "Real population laws supported almost surely on a bounded interval with strict positive mean and variance. Finite central moments follow from boundedness. A law with positive variance has interior mean.",
+        "evidence": {
+          "audit_sha256": "ea122160ffe7111f9dae972af4ba304903aa3edca4ca61b7adf3f00ea0135428",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a39731f7fd8ff82f5667bed95de8f1f5f9e8d5cb26f0444e999ac57aa373e16d"
+        },
+        "nonvacuity": "Both branches occur. The law on {1,2,3} with masses (1/4,1/2,1/4) realizes the first and contradicts its upper bound. The law on {1,2,4} with masses (1/2,1/4,1/4) realizes the second using its displayed endpoints.",
+        "preparer": "site-publication-f4a166d9561460838e77aabb7cce65595096fc6b",
+        "reviewer": "site-review-jzxwCCWXhXgGIR2CfYTUGyd5sQ9n32QxK9tJYh9fpPA",
+        "source_sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc",
+        "target_digest": "6ca1ca39e98dee090ee068956b6e2489ad02283f0121301ae5f60d451878b06a"
+      },
       "source": {
         "authors": [
           "David J. Meer",
@@ -35,7 +59,7 @@
         "revision": "f4a166d9561460838e77aabb7cce65595096fc6b",
         "sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6ca1ca39e98dee090ee068956b6e2489ad02283f0121301ae5f60d451878b06a"
     }
   }
