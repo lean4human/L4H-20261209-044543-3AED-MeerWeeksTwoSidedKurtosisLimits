@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$L,U$ are real, $L<U$, and $X$ has a Borel probability law on $\\mathbb R$ with $L\\le X\\le U$ almost surely. The population mean $m=\\mathbb E[X]$ and variance $v=\\mathbb E[(X-m)^2]$ are strictly positive.",
+      "id": "probability-domain",
+      "lean_fragment": "∀ (L U : ℝ), L < U → ∀ (P : Measure ℝ) [IsProbabilityMeasure P],\n    (∀ᵐ x ∂P, L ≤ x ∧ x ≤ U) →\n    let m : ℝ := ∫ x, x ∂P\n    let v := centralMoment id 2 P\n    0 < m → 0 < v →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $d_L=|1-L/m|$, $d_U=|1-U/m|$, $d_1=\\min(d_L,d_U)$, $d_2=\\max(d_L,d_U)$, $\\delta'=\\sqrt{d_1d_2}$ and $F(\\delta,d)=(\\delta/d-d/\\delta)^2+1$.",
+      "id": "normalized-definitions",
+      "lean_fragment": "    let δ := Real.sqrt v / m\n    let dL := |1 - L / m|\n    let dU := |1 - U / m|\n    let d₁ := min dL dU\n    let d₂ := max dL dU\n    let δ' := Real.sqrt (d₁ * d₂)\n    let D₄ := centralMoment id 4 P / v ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta<d_1 &\\ \\Longrightarrow\\ 1\\le D_4\\le F(\\delta,d_2)",
+      "id": "first-branch",
+      "lean_fragment": "(δ < d₁ → 1 ≤ D₄ ∧ D₄ ≤ meerWeeksKurtosisEndpoint δ d₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_1\\le\\delta<\\delta' &\\ \\Longrightarrow\\ F(\\delta,d_1)\\le D_4\\le F(\\delta,d_2)",
+      "id": "second-branch",
+      "lean_fragment": "(d₁ ≤ δ → δ < δ' →\n        meerWeeksKurtosisEndpoint δ d₁ ≤ D₄ ∧ D₄ ≤ meerWeeksKurtosisEndpoint δ d₂)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f4a166d9561460838e77aabb7cce65595096fc6b",
+  "reading": {
+    "en": {
+      "contribution": "The target records both branches of Eq. (39) as one universal statement. A three-point law yields kurtosis 2 and exceeds the proposed upper value of 3/2 in the first branch. The two lower values remain sharp on the closed bounding interval.",
+      "credit": "David J. Meer and Eric R. Weeks propose the extension from two-point laws in the paragraph following Eq. (39). TrureTuring supplies the later Lean counterexample.",
+      "motivation": "At fixed interval bounds, mean and variance, kurtosis measures fourth-order variation that these three data alone do not specify. The paper asks if the two-point extrema give the sharp bounds for all admissible laws.",
+      "statement": "Meer and Weeks computed the minimum and maximum kurtosis among two-point laws in a bounded interval at fixed mean and variance. They suggested that the same values bound all laws with those parameters. Put $D_4=\\mathbb E[(X-m)^4]/v^2$, $\\sigma=\\sqrt v$ and $\\delta=\\sigma/m$. Define $d_L=|1-L/m|$, $d_U=|1-U/m|$, $d_1=\\min(d_L,d_U)$, $d_2=\\max(d_L,d_U)$, $\\delta'=\\sqrt{d_1d_2}$ and $F(\\delta,d)=(\\delta/d-d/\\delta)^2+1$.\n\nDo the two-point extrema give the following sharp bounds for every law satisfying the assumptions?\n$$\n\\begin{aligned}\n\\delta<d_1 &\\ \\Longrightarrow\\ 1\\le D_4\\le F(\\delta,d_2),\\\\\nd_1\\le\\delta<\\delta' &\\ \\Longrightarrow\\ F(\\delta,d_1)\\le D_4\\le F(\\delta,d_2).\n\\end{aligned}\n$$\n\nThe lower values are attained by two-point laws supported in the closed bounding interval. The proposed upper value is likewise attained in the two-point family. Its validity as an upper bound for arbitrary laws is the conjectural step in Eq. (39).",
+      "title": "Meer–Weeks two-sided kurtosis limits for bounded distributions with positive mean"
+    },
+    "zh": {
+      "contribution": "Lean 目标同时固定式 (39) 的两个分支。一个三点分布在第一分支给出峰度 2，超过所提议的上界 3/2。两条下界在闭的约束区间内均可由两点分布达到。",
+      "credit": "David J. Meer 与 Eric R. Weeks 给出两点分布的候选界，并提出推广到任意有界分布。TrureTuring 提供三点反例及其 Lean 否证。",
+      "motivation": "固定区间界、总体均值和方差后，峰度还取决于分布的四阶中心矩。作者据两点分布的极值提出一般分布的峰度界。",
+      "statement": "Meer 与 Weeks 给出了固定均值、方差及区间界时两点分布的峰度极值，并提出这些极值可能也适用于同样条件下的一般分布。记 $D_4=\\mathbb E[(X-m)^4]/v^2$、$\\sigma=\\sqrt v$、$\\delta=\\sigma/m$。令 $d_L=|1-L/m|$、$d_U=|1-U/m|$、$d_1=\\min(d_L,d_U)$、$d_2=\\max(d_L,d_U)$、$\\delta'=\\sqrt{d_1d_2}$、$F(\\delta,d)=(\\delta/d-d/\\delta)^2+1$。\n\n对所有满足假设的分布，两点分布的极值是否给出如下最优界？\n$$\n\\begin{aligned}\n\\delta<d_1 &\\ \\Longrightarrow\\ 1\\le D_4\\le F(\\delta,d_2),\\\\\nd_1\\le\\delta<\\delta' &\\ \\Longrightarrow\\ F(\\delta,d_1)\\le D_4\\le F(\\delta,d_2).\n\\end{aligned}\n$$\n\n支持集包含于该闭区间的两点分布可以达到各分支的下界，也可以达到所提议的上界值。式 (39) 有待判定的是，该上界值能否约束满足同样条件的任意分布。",
+      "title": "Meer–Weeks 正均值双侧有界分布的峰度界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-044543-3AED-MeerWeeksTwoSidedKurtosisLimits",
+  "review_scope": {
+    "boundary_cases": "The variance satisfies v ≤ (m−L)(U−m). Equality forces a two-point endpoint law, and larger variance is infeasible. The manuscript describes this boundary while Eq. (39) applies below it. The second branch includes δ = d₁ whenever d₁ < δ′.",
+    "correspondence": {
+      "conclusion": "Both strict-interior branches of Eq. (39) express inclusive lower and upper bounds on the same D₄. The first uses 1 as lower bound and the second uses the value at the nearer endpoint.",
+      "correspondence": "The frozen proposition expands to the two lines of Eq. (39) under the authors’ normalized moment definitions in the stated positive-mean scope. Two-point attainment follows from explicit laws inside the interval at fixed mean and variance.",
+      "definitions": "Eq. (2) gives the fourth standardized central moment. Eqs. (8), (32) and (35)–(38) give the coefficient of variation, the absolute normalized distances, their ordering, the endpoint function and the cutoff.",
+      "hypotheses": "Fix an almost-sure closed support interval with real bounds and a Borel probability law with positive mean and variance. The target ranges over these data and reuses them in both implications.",
+      "reviewer": "site-review-jzxwCCWXhXgGIR2CfYTUGyd5sQ9n32QxK9tJYh9fpPA",
+      "scope": "The research claim is the proposed extension of both Eq. (39) branches to arbitrary bounded laws. The source gives Eq. (31) as a separate one-sided lower bound. The fifth-moment bounds and general higher-order classification are separate questions.",
+      "source_statement": "David J. Meer and Eric R. Weeks, PLOS ONE 19(2), e0297862, §3.2, Eqs. (35)–(39) and the Fig. 2a paragraph. The same proposed extension appears in arXiv:2308.05006v2, PDF p. 8."
+    },
+    "dependencies": "Mathlib.Probability.Moments.Basic defines centralMoment as the integral of the stated power about the law’s mean. Bounded support gives integrability of the identity and its central powers. The frozen proposition is definitionally equal to the claim at the pinned TrureTuring revision. Its refutation elaborates against the exact frozen target.",
+    "domains": "Real population laws supported almost surely on a bounded interval with strict positive mean and variance. Finite central moments follow from boundedness. A law with positive variance has interior mean.",
+    "nonvacuity": "Both branches occur. The law on {1,2,3} with masses (1/4,1/2,1/4) realizes the first and contradicts its upper bound. The law on {1,2,4} with masses (1/2,1/4,1/4) realizes the second using its displayed endpoints.",
+    "preparer": "site-publication-f4a166d9561460838e77aabb7cce65595096fc6b",
+    "reviewer": "site-review-jzxwCCWXhXgGIR2CfYTUGyd5sQ9n32QxK9tJYh9fpPA",
+    "source_sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc",
+    "target_digest": "6ca1ca39e98dee090ee068956b6e2489ad02283f0121301ae5f60d451878b06a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David J. Meer",
+      "Eric R. Weeks"
+    ],
+    "locator": "PLOS ONE §3.2 “Kurtosis D4”, Eqs. (35)–(39) and the following Fig. 2a paragraph. Eq. (31) is the one-sided lower bound for nonnegative support.",
+    "path": "README.md",
+    "prior_credit": "David J. Meer and Eric R. Weeks derive the one-sided lower bounds using Pearson’s inequality, give the two-point candidates in Eq. (39), and discuss numerical evidence for the extension to arbitrary laws. The lower side of Eq. (39) follows from the one-sided results at the nearer endpoint. TrureTuring’s fixed disproof uses masses 1/4, 1/2, 1/4 at 1, 2, 3. This law has kurtosis 2 and exceeds the proposed upper value 3/2 in the first branch.",
+    "revision": "f4a166d9561460838e77aabb7cce65595096fc6b",
+    "sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc"
+  },
+  "source_digest": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc",
+  "sources": {
+    "README.md": {
+      "sha256": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Moments.Basic\n\nopen MeasureTheory ProbabilityTheory\n\n/-- The bidisperse kurtosis at normalized endpoint distance `d`. -/\nnoncomputable def meerWeeksKurtosisEndpoint (δ d : ℝ) : ℝ :=\n  (δ / d - d / δ) ^ 2 + 1\n\n/-- The two-sided bounds in Meer and Weeks, Eq. (39), for positive mean. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L U : ℝ), L < U → ∀ (P : Measure ℝ) [IsProbabilityMeasure P],\n    (∀ᵐ x ∂P, L ≤ x ∧ x ≤ U) →\n    let m : ℝ := ∫ x, x ∂P\n    let v := centralMoment id 2 P\n    0 < m → 0 < v →\n    let δ := Real.sqrt v / m\n    let dL := |1 - L / m|\n    let dU := |1 - U / m|\n    let d₁ := min dL dU\n    let d₂ := max dL dU\n    let δ' := Real.sqrt (d₁ * d₂)\n    let D₄ := centralMoment id 4 P / v ^ 2\n    (δ < d₁ → 1 ≤ D₄ ∧ D₄ ≤ meerWeeksKurtosisEndpoint δ d₂) ∧\n      (d₁ ≤ δ → δ < δ' →\n        meerWeeksKurtosisEndpoint δ d₁ ≤ D₄ ∧ D₄ ≤ meerWeeksKurtosisEndpoint δ d₂)\n",
+    "state": "preparing",
+    "target_digest": "6ca1ca39e98dee090ee068956b6e2489ad02283f0121301ae5f60d451878b06a"
+  },
+  "target_id": "proposition"
+}
