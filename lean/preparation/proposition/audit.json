@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A bounded law of positive variance has mean strictly between the two interval bounds, since equality at either end would concentrate all mass there.",
+      "clause": "probability-domain",
+      "conclusion": "For each admissible law the conclusion is the conjunction of the two implications for its own fixed interval, mean and variance.",
+      "definitions": "The integration variable represents the identity random variable. Its Bochner integral is the population mean and its second central moment is the population variance.",
+      "dependencies": "Mathlib.Probability.Moments.Basic defines centralMoment as the integral of the stated power about the law’s mean. Bounded support gives integrability of the identity and its central powers.",
+      "hypotheses": "The closed interval condition is almost sure. Positive mean is the stated scope of the coefficient-of-variation formulation, and positive variance gives a positive standard deviation.",
+      "nonvacuity": "The law with masses 1/4, 1/2 and 1/4 at 1, 2 and 3 is bounded by 1 and 3 and has mean 2 and variance 1/2.",
+      "quantifiers": "Every ordered real interval and every Borel probability law on the reals with the stated almost-sure bounds are included.",
+      "scope_and_credit": "The article uses population moments. For positive mean the normalized ratios equal the corresponding ratios of standard deviation and endpoint distances. Common translation gives the distance formulation for other means.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal normalized distances give d₁ = d₂ = δ′ and an empty second branch. The explicit radical remains the variance cutoff in that case.",
+      "clause": "normalized-definitions",
+      "conclusion": "The fourth central moment divided by v squared gives D₄ of Eq. (2). The endpoint function evaluates the bidisperse kurtosis at the specified distance.",
+      "definitions": "The two normalized distances from Eq. (32) are ordered by Eqs. (35) and (36). The square root of their product gives the explicit cutoff after Eq. (38). The endpoint helper implements Eq. (37).",
+      "dependencies": "Mathlib.Probability.Moments.Basic defines centralMoment as the integral of the stated power about the law’s mean. Bounded support gives integrability of the identity and its central powers. Real.sqrt, min, max and absolute value implement the displayed real-valued expressions.",
+      "hypotheses": "Positive mean and variance, with the mean strictly inside the interval, give positive distances and positive δ throughout the target.",
+      "nonvacuity": "For bounds 1 and 4 and mean 2, the normalized distances are 1/2 and 1, so δ′ is strictly greater than the smaller distance.",
+      "quantifiers": "All normalized quantities are computed for the same probability law and the same bounds under the universal quantifiers.",
+      "scope_and_credit": "Both fixed editions print 3.25 for the simulation cutoff with bounds 0 and 5 and mean 1. Their general formula yields 2 at those inputs and is the formula used in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint δ = d₁ belongs to the second line when d₁ < δ′. The positive variance hypothesis places δ strictly above zero.",
+      "clause": "first-branch",
+      "conclusion": "The first line of Eq. (39) requires D₄ to be at least 1 and at most the two-point maximum D₄,₂(δ).",
+      "definitions": "The expression meerWeeksKurtosisEndpoint δ d₂ evaluates D₄,₂(δ), the candidate from the farther endpoint.",
+      "dependencies": "The lower bound follows from the nonnegative variance of (X−m)². The fixed Lean theorem computes the second and fourth central moments of a finite sum of Dirac masses.",
+      "hypotheses": "The strict inequality δ < d₁ puts both points of the equally weighted law at m ± σ within the prescribed interval.",
+      "nonvacuity": "The three-point counterexample with bounds 1 and 3 has δ = √(1/2)/2 < 1/2 = d₁ and D₄ = 2 > 3/2 = D₄,₂(δ). Both interval endpoints carry positive mass.",
+      "quantifiers": "For each admissible law, the first implication applies whenever its coefficient of variation is smaller than the nearer normalized endpoint distance.",
+      "scope_and_credit": "David J. Meer and Eric R. Weeks propose the extension from two-point laws in the paragraph following Eq. (39). TrureTuring supplies the later Lean counterexample. Violation in this branch suffices to negate the whole universal conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At δ = d₁ the lower expression equals 1. At δ = δ′, the expectation of (X−L)(U−X) vanishes, forcing the law onto the endpoints with masses fixed by the mean. This equality case is explained in the manuscript.",
+      "clause": "second-branch",
+      "conclusion": "The second line of Eq. (39) gives the proposed inclusive interval between the nearer-endpoint lower value and the farther-endpoint upper value.",
+      "definitions": "The nearer distance is used for D₄,₁(δ) and the farther distance for D₄,₂(δ), with the same endpoint function as in the first branch.",
+      "dependencies": "The lower estimate follows from the authors’ one-sided Eqs. (33)–(34) at the nearer endpoint. The feasible boundary follows from the product of the two nonnegative distances to the endpoints.",
+      "hypotheses": "The two premises express d₁ ≤ δ < δ′. The real interval, law and positive moment hypotheses carry over from the common quantifiers.",
+      "nonvacuity": "The law with masses 1/2, 1/4 and 1/4 at 1, 2 and 4 has mean 2 and variance 3/2. Its δ satisfies d₁ < δ < δ′, since δ² = 3/8, d₁² = 1/4 and δ′² = 1/2.",
+      "quantifiers": "For each admissible law, the second implication applies whenever its coefficient of variation falls in the indicated interval.",
+      "scope_and_credit": "Meer and Weeks give these expressions in Eq. (39). The TrureTuring theorem refutes the conjunction via its first branch and supplies the resolution of that universal claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a39731f7fd8ff82f5667bed95de8f1f5f9e8d5cb26f0444e999ac57aa373e16d",
+  "repository": "lean4human/L4H-20261209-044543-3AED-MeerWeeksTwoSidedKurtosisLimits",
+  "reviewer_operation": "site-review-jzxwCCWXhXgGIR2CfYTUGyd5sQ9n32QxK9tJYh9fpPA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The Version of Record and arXiv v2 agree on both Eq. (39) implications and the preceding definitions. The paragraph on Fig. 2a explicitly extends the question to arbitrary laws, including three- and four-point laws. The frozen manuscript and Lean agree on the positive-mean bounded-law domain, both lower and upper comparisons and the cutoff from the explicit radical. At the feasibility boundary the law is forced onto the endpoints, as described in the manuscript. At any feasible interior parameters, the displayed lower value and the proposed upper value are attained in the two-point family, so the remaining issue is the universal upper inequality. The fixed counterexample violates the first branch and negates the complete frozen proposition.",
+  "source_digest": "ffc3be4c9a251dad4078d351106927d404e83636cd9324c31a548417a6183dbc",
+  "target_id": "proposition"
+}
